@@ -1,10 +1,28 @@
 baseURL = "/"
-languageCode = "en-us"
-title = "vde-maga — Inception"
-theme = "inception"
+languageCode = "pt-pt"
+title = "BranqueiaPT — As Melhores Pastas de Dentes em Portugal"
+theme = "dental-satire"
 
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT"]
 enableGitInfo = false
 
 [markup.goldmark.renderer]
   unsafe = true
+
+[params]
+  description = "O guia definitivo, isento e cientificamente duvidoso das pastas de dentes portuguesas."
+  author = "Dr. Simão Escova, PhD em Dentífricos Aplicados"
+
+[menu]
+  [[menu.main]]
+    name = "🏠 Início"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "🦷 Ranking"
+    url = "/pastas/"
+    weight = 2
+  [[menu.main]]
+    name = "🧐 Sobre"
+    url = "/sobre/"
+    weight = 3

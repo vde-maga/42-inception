@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="page-header">
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ .Content }}</p>
+</section>
+
+<section class="ranking">
+  <div class="card-grid">
+    {{ range .Pages.ByWeight }}
+      <article class="card card-ranking">
+        <div class="rank-badge">#{{ .Weight }}</div>
+        <div class="card-emoji">{{ .Params.emoji | default "🦷" }}</div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="card-meta">
+          <span class="tag">{{ .Params.sabor }}</span>
+          <span class="tag">{{ .Params.preco }}</span>
+        </p>
+        <p class="card-rating">{{ .Params.rating | default "???" }} 🦷 / 5</p>
+        <p>{{ .Summary }}</p>
+        <a href="{{ .RelPermalink }}" class="read-more">Análise completa →</a>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

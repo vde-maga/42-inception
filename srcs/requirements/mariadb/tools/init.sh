@@ -15,6 +15,10 @@ if [ ! -d "${DATADIR}/mysql" ]; then
     umask 077
     cat > "${INIT_SQL}" <<EOSQL
 DELETE FROM mysql.global_priv WHERE User='root' AND Host NOT IN ('localhost', '127.0.0.1', '::1');
+DELETE FROM mysql.global_priv WHERE User='';
+DELETE FROM mysql.proxies_priv WHERE User='';
+DELETE FROM mysql.db WHERE Db LIKE 'test%';
+DROP DATABASE IF EXISTS test;
 CREATE DATABASE IF NOT EXISTS \`${MYSQL_DATABASE}\`;
 CREATE USER IF NOT EXISTS '${MYSQL_USER}'@'%' IDENTIFIED BY '${DB_PASSWORD}';
 GRANT ALL PRIVILEGES ON \`${MYSQL_DATABASE}\`.* TO '${MYSQL_USER}'@'%';

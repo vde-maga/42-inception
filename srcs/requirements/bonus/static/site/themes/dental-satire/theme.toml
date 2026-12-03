@@ -1,0 +1,7 @@
+name = "dental-satire"
+license = "MIT"
+description = "Tema satírico para um site sobre pastas de dentes portuguesas."
+min_version = "0.100.0"
+
+[author]
+  name = "Dr. Simão Escova"

@@ -1,0 +1,35 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">As Melhores Pastas de Dentes <br><span class="accent">em Portugal</span></h1>
+    <p class="hero-subtitle">Um guia isento, rigoroso e <em>cientificamente duvidoso</em> para quem leva a higiene oral demasiado a sério — ou pouco demais.</p>
+    <a href="{{ "pastas/" | relURL }}" class="btn-primary">🦷 Ver o Ranking Sagrado</a>
+  </div>
+  <div class="hero-tooth">🦷</div>
+</section>
+
+<section class="intro">
+  <h2>Porquê este site?</h2>
+  <p>
+    Porque vivemos num país onde se debate o preço do azeite, o estado das estradas e a qualidade do café — mas <strong>ninguém</strong> tem coragem de dizer, em voz alta, qual é a melhor pasta de dentes do Continente e Ilhas.
+  </p>
+  <p>
+    Nós temos. E vamos dizer. Com a autoridade de quem já experimentou 47 tubos em 3 anos, e perdeu dois dentes no processo (coincidência? o seu dentista dirá que não).
+  </p>
+</section>
+
+<section class="featured">
+  <h2>🏆 Destaques do Mês</h2>
+  <div class="card-grid">
+    {{ range first 3 (where .Site.RegularPages "Section" "pastas") }}
+      <article class="card">
+        <div class="card-emoji">{{ .Params.emoji | default "🦷" }}</div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="card-rating">{{ .Params.rating | default "???" }} 🦷 / 5</p>
+        <p>{{ .Summary }}</p>
+        <a href="{{ .RelPermalink }}" class="read-more">Ler review →</a>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

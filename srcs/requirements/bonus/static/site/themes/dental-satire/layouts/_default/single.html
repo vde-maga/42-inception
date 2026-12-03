@@ -1,0 +1,25 @@
+{{ define "main" }}
+<article class="single-post">
+  <header class="post-header">
+    <div class="post-emoji">{{ .Params.emoji | default "🦷" }}</div>
+    <h1>{{ .Title }}</h1>
+    <div class="post-meta">
+      <span class="rating-big">{{ .Params.rating | default "?" }} 🦷 / 5</span>
+      <span class="tag">{{ .Params.sabor }}</span>
+      <span class="tag">{{ .Params.preco }}</span>
+      <span class="tag">{{ .Params.veredicto }}</span>
+    </div>
+  </header>
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  <aside class="veredicto">
+    <h3>🎯 Veredicto Final do Dr. Simão</h3>
+    <p>{{ .Params.veredicto }}</p>
+  </aside>
+
+  <a href="{{ "pastas/" | relURL }}" class="back-link">← Voltar ao ranking</a>
+</article>
+{{ end }}
